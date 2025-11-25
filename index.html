@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio | Data Science × AI × Law</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Data Science × AI × Law ポートフォリオ" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card: #020617;
+      --card-soft: #0b1120;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --tag-bg: rgba(15, 23, 42, 0.9);
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+      --shadow-chip: 0 4px 16px rgba(15, 23, 42, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 42%, #000 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1120px;
+      padding: 40px 20px 80px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 48px 12px 96px;
+      }
+    }
+
+    .glass-shell {
+      border-radius: 32px;
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 45%, #000 100%);
+      padding: 32px 18px 40px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .glass-shell {
+        padding: 38px 32px 48px;
+      }
+    }
+
+    .blur-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(65px);
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: rgba(56, 189, 248, 0.2);
+      top: -80px;
+      right: -80px;
+    }
+
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      background: rgba(129, 140, 248, 0.18);
+      bottom: -120px;
+      left: -40px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+    }
+
+    .identity {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 180deg,
+        rgba(56, 189, 248, 0.05),
+        rgba(129, 140, 248, 0.4),
+        rgba(56, 189, 248, 0.05)
+      );
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #1f2937, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .title-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.22);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 380px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .header-right {
+        align-items: flex-end;
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .pill-row {
+        justify-content: flex-end;
+      }
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 11px;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-chip);
+    }
+
+    .pill strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 12px;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.18s ease-out;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .link-icon {
+      font-size: 14px;
+    }
+
+    /* Layout columns */
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.5fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 880px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card base */
+    .card {
+      border-radius: var(--radius-xl);
+      background: linear-gradient(to bottom right, #020617, #020617);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 16px 18px 20px;
+      }
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .card-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Profile/summary inside card */
+    .profile-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-heading {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .profile-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .chip.highlight {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Skills list */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .skill-group {
+      margin-bottom: 10px;
+    }
+
+    .skill-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    /* Project grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 960px) {
+      .project-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .project-card {
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 45%, #000 100%);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 12px 14px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: all 0.18s ease-out;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.9);
+    }
+
+    .project-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .project-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 2px 0 6px;
+      color: #e5e7eb;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      min-height: 40px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0 6px;
+    }
+
+    .meta-badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .meta-badge strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      color: var(--text-main);
+    }
+
+    .project-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .project-link-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-link-main span {
+      font-size: 13px;
+    }
+
+    .project-link-main:hover {
+      text-decoration: underline;
+    }
+
+    .project-link-placeholder {
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    /* Contact in card */
+    .contact-row {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contact-row a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 11px;
+      text-align: center;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="glass-shell">
+      <div class="blur-orb orb-1"></div>
+      <div class="blur-orb orb-2"></div>
+
+      <!-- Header -->
+      <header>
+        <div class="identity">
+          <div class="avatar">
+            <div class="avatar-inner">
+              <span>DS</span>
+            </div>
+          </div>
+          <div class="title-block">
+            <h1>Data Science × AI × Law</h1>
+            <div class="title-badge">
+              <span class="title-dot"></span>
+              <span>Portfolio</span>
+            </div>
+            <p class="subtitle">
+              武蔵野大学 データサイエンス学部。<br />
+              AI裁判官モデル・画像分類・ポーズ推定・時空間知識ベース・NPV/IRR分析など、
+              技術と社会課題の交差点で研究・開発を行っています。
+            </p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="pill-row">
+            <div class="pill"><strong>Focus</strong>&nbsp;AI × 法律 / データサイエンス</div>
+            <div class="pill"><strong>Languages</strong>&nbsp;Python, SQL</div>
+            <div class="pill"><strong>Tools</strong>&nbsp;PyTorch, Flask, Streamlit, MediaPipe</div>
+          </div>
+
+          <div class="links">
+            <!-- ★ ここを自分のリンクに変更 -->
+            <a class="link-btn" href="#" target="_blank" rel="noreferrer">
+              <span class="link-icon">💻</span>
+              <span>GitHub</span>
+            </a>
+            <a class="link-btn" href="#" target="_blank" rel="noreferrer">
+              <span class="link-icon">✉️</span>
+              <span>Email</span>
+            </a>
+            <a class="link-btn" href="#" target="_blank" rel="noreferrer">
+              <span class="link-icon">🐦</span>
+              <span>X (Twitter)</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <div class="main">
+        <!-- Left: Projects -->
+        <section>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Projects</div>
+              <div class="card-chip">Selected Work</div>
+            </div>
+
+            <div class="project-grid">
+              <!-- Project 1 -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">AI × Law</div>
+                  <div class="project-pill">ML</div>
+                </div>
+                <h3 class="project-title">AI裁判ナビ − 判決予測AI</h3>
+                <p class="project-desc">
+                  裁判データを用いて「判決カテゴリ分類」と「懲役年数予測」を行うAIモデル。
+                  反省度・計画性・前科・和解の有無などを特徴量とし、SHAPで解釈可能性を確保。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge"><strong>89%</strong>&nbsp;分類精度</span>
+                  <span class="meta-badge"><strong>0.76年</strong>&nbsp;MAE</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">Python</span>
+                  <span class="project-tag">scikit-learn</span>
+                  <span class="project-tag">RandomForest</span>
+                  <span class="project-tag">Streamlit</span>
+                  <span class="project-tag">SHAP</span>
+                </div>
+                <div class="project-links">
+                  <a class="project-link-main" href="#" target="_blank" rel="noreferrer">
+                    <span>🔗</span><span>GitHub / Demo</span>
+                  </a>
+                  <span class="project-link-placeholder">※ 後でリンクを差し替え</span>
+                </div>
+              </article>
+
+              <!-- Project 2 -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">Computer Vision</div>
+                  <div class="project-pill">CNN</div>
+                </div>
+                <h3 class="project-title">Cable Defect Classification</h3>
+                <p class="project-desc">
+                  ケーブル表面の傷・汚れ・破損を分類する画像認識モデル。
+                  DenseNet / MobileNet を転移学習し、損失・精度の学習曲線を分析。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge"><strong>92–96%</strong>&nbsp;Accuracy</span>
+                  <span class="meta-badge">Data Augmentation / Dropout</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">PyTorch</span>
+                  <span class="project-tag">DenseNet</span>
+                  <span class="project-tag">MobileNet</span>
+                  <span class="project-tag">Image Classification</span>
+                </div>
+                <div class="project-links">
+                  <a class="project-link-main" href="#" target="_blank" rel="noreferrer">
+                    <span>🔗</span><span>GitHub</span>
+                  </a>
+                  <span class="project-link-placeholder"></span>
+                </div>
+              </article>
+
+              <!-- Project 3 -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">Pose Estimation</div>
+                  <div class="project-pill">Sports</div>
+                </div>
+                <h3 class="project-title">Armbar Detection − ポーズ推定AI</h3>
+                <p class="project-desc">
+                  MediaPipe Pose で抽出した骨格キーポイントを用いて、
+                  柔術の腕ひしぎ十字固め（Armbar）を検出するAIモデルを構築。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge">MediaPipe Pose</span>
+                  <span class="meta-badge">TensorFlow Sequential</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">MediaPipe</span>
+                  <span class="project-tag">TensorFlow</span>
+                  <span class="project-tag">CSV Keypoints</span>
+                  <span class="project-tag">Streamlit</span>
+                </div>
+                <div class="project-links">
+                  <a class="project-link-main" href="#" target="_blank" rel="noreferrer">
+                    <span>🔗</span><span>Demo / Notebook</span>
+                  </a>
+                  <span class="project-link-placeholder"></span>
+                </div>
+              </article>
+
+              <!-- Project 4 -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">Knowledge Base</div>
+                  <div class="project-pill">DB Design</div>
+                </div>
+                <h3 class="project-title">時空間マルチメディア知識ベース</h3>
+                <p class="project-desc">
+                  環境・芸術分野のメディア情報を時間軸・空間軸で管理する
+                  知識ベースを設計。ER 図や SQL クエリを通じて検索機能を実装。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge">PostgreSQL（Outflow）</span>
+                  <span class="meta-badge">緯度経度 FLOAT 管理</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">SQL</span>
+                  <span class="project-tag">Schema Design</span>
+                  <span class="project-tag">Multimedia</span>
+                </div>
+                <div class="project-links">
+                  <a class="project-link-main" href="#" target="_blank" rel="noreferrer">
+                    <span>🔗</span><span>Design Doc</span>
+                  </a>
+                  <span class="project-link-placeholder"></span>
+                </div>
+              </article>
+
+              <!-- Project 5 -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">Finance</div>
+                  <div class="project-pill">Modeling</div>
+                </div>
+                <h3 class="project-title">Investment Evaluation − NPV/IRR</h3>
+                <p class="project-desc">
+                  売上・費用・減価償却・税金を考慮したキャッシュフローを構築し、
+                  設備投資案件の NPV / IRR を評価するモデルを作成。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge">Discounted Cash Flow</span>
+                  <span class="meta-badge">Excel &amp; Python</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">NPV</span>
+                  <span class="project-tag">IRR</span>
+                  <span class="project-tag">Corporate Finance</span>
+                </div>
+                <div class="project-links">
+                  <a class="project-link-main" href="#" target="_blank" rel="noreferrer">
+                    <span>🔗</span><span>Report / Sheet</span>
+                  </a>
+                  <span class="project-link-placeholder"></span>
+                </div>
+              </article>
+
+              <!-- Project 6 (optional empty slot / future work) -->
+              <article class="project-card">
+                <div class="project-pill-row">
+                  <div class="project-pill">Coming Soon</div>
+                </div>
+                <h3 class="project-title">Next Project</h3>
+                <p class="project-desc">
+                  新しい AI / データサイエンス / 法律関連プロジェクトを追加予定。
+                  UI 改良や新しいモデルの実験など、継続的に更新していきます。
+                </p>
+                <div class="project-meta">
+                  <span class="meta-badge">WIP</span>
+                </div>
+                <div class="project-tags">
+                  <span class="project-tag">Experiment</span>
+                  <span class="project-tag">Prototype</span>
+                </div>
+                <div class="project-links">
+                  <span class="project-link-placeholder">※ 後日更新</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Profile / Skills / Contact -->
+        <aside>
+          <!-- About / Profile -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Profile</div>
+            </div>
+            <div class="profile-body">
+              <h2 class="profile-heading">About</h2>
+              <p class="profile-sub">
+                データサイエンスと法学の交差点に関心を持ち、
+                「AIに情状酌量のような判断をさせられるか」をテーマに、
+                判決データ分析や解釈可能な機械学習モデルの実装に取り組んでいます。
+              </p>
+              <div>
+                <div class="skill-label">Keywords</div>
+                <div class="chip-row">
+                  <span class="chip highlight">AI × Law</span>
+                  <span class="chip">Explainable AI</span>
+                  <span class="chip">Time-space DB</span>
+                  <span class="chip">Computer Vision</span>
+                  <span class="chip">Finance Modeling</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Skills</div>
+            </div>
+            <div>
+              <div class="skill-group">
+                <div class="skill-label">Programming</div>
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">SQL</span>
+                  <span class="tag">Flask</span>
+                  <span class="tag">Streamlit</span>
+                  <span class="tag">Git / GitHub</span>
+                  <span class="tag">VS Code</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">AI / Data Science</div>
+                <div class="tag-row">
+                  <span class="tag">PyTorch</span>
+                  <span class="tag">TensorFlow</span>
+                  <span class="tag">CNN / ViT</span>
+                  <span class="tag">MediaPipe</span>
+                  <span class="tag">SHAP</span>
+                  <span class="tag">Time-space KB</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">Business / Finance</div>
+                <div class="tag-row">
+                  <span class="tag">NPV / IRR</span>
+                  <span class="tag">Financial Statements</span>
+                  <span class="tag">Business Model Canvas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Contact</div>
+            </div>
+            <div class="contact-row">
+              <p>コラボ・研究・開発のご相談などお気軽にどうぞ。</p>
+              <p>
+                📧 Email：
+                <!-- ★ 自分のメールに変更 -->
+                <a href="mailto:example@example.com">example@example.com</a>
+              </p>
+              <p>
+                💻 GitHub：
+                <a href="#" target="_blank" rel="noreferrer">Your GitHub Link</a>
+              </p>
+              <p>
+                🐦 X(Twitter)：
+                <a href="#" target="_blank" rel="noreferrer">@your_handle</a>
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        © <span id="year"></span> Data Science × AI × Law Portfolio
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // 年号を自動更新
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
